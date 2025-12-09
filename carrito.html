@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meraki Wear — Carrito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-circle">
+          <img src="img/logo.jpg">
+        </div>
+        <div>
+          <h1>Meraki <small>Wear</small></h1>
+          <div class="tag">playeras estampadas • hechas con alma</div>
+        </div>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav class="main-nav">
+          <a href="index.html">Inicio</a>
+          <a href="hombre.html">Hombre</a>
+          <a href="mujer.html">Mujer</a>
+          <a href="niños.html">Niños</a>
+          <a href="personalizados.html">Personalizados</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="registro.html">Registro</a>
+          <a href="carrito.html" class="active">🛒</a>
+        </nav>
+
+        <div class="hamburger" style="display:none">
+          <svg width="26" height="26" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container" style="padding-top:32px">
+    <h2 class="section-title">Tu carrito de compras</h2>
+
+    <!-- Aquí JS coloca los productos -->
+    <div id="lista-carrito"></div>
+
+    <!-- Total -->
+    <section style="margin-top:20px">
+      <h3 id="total">Total: $0</h3>
+    </section>
+
+    <!-- Acciones -->
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <button onclick="vaciarCarrito()" 
+              style="padding:10px 18px;border-radius:10px;border:none;background:#ddd;cursor:pointer">
+        Vaciar carrito
+      </button>
+
+      <!-- 👉 Botón que ahora SI te manda a pago.html -->
+      <a href="pago.html" 
+         class="btn-primary" 
+         style="text-decoration:none;padding:10px 18px;border-radius:10px;display:inline-block">
+        Pagar
+      </a>
+    </div>
+  </main>
+
+  <script src="JavaScript/script.js"></script>
+  <script src="JavaScript/carrito.js"></script>
+</body>
+</html>

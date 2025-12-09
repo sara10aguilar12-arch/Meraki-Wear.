@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago – Meraki Wear</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-circle">
+          <img src="img/logo.jpg">
+        </div>
+        <div>
+          <h1>Meraki <small>Wear</small></h1>
+          <div class="tag">playeras estampadas • hechas con alma</div>
+        </div>
+      </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="hombre.html">Hombre</a>
+      <a href="mujer.html">Mujer</a>
+      <a href="ninos.html">Niños</a>
+      <a href="personalizados.html">Diseños personalizados</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="registro.html">Registro</a>
+      <a href="carrito.html">🛒</a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- CONTENIDO -->
+<div class="container" style="padding-top:130px; padding-bottom:60px;">
+
+  <h2 style="text-align:center; font-family:'Playfair Display',serif; color:var(--cafe-dark); margin-bottom:20px;">
+    Finalizar compra
+  </h2>
+
+  <div class="pago-grid">
+
+    <!-- RESUMEN -->
+    <div class="card-pago">
+      <h3>Resumen del pedido</h3>
+
+      <div id="resumen-pedido">
+        <!-- Aquí se insertan con JS los productos del carrito -->
+      </div>
+
+      <div class="total-box">
+        <span>Total:</span>
+        <span id="total-pagar">$0</span>
+      </div>
+    </div>
+
+
+    <!-- FORMULARIO -->
+    <div class="card-pago">
+      <h3>Datos de envío</h3>
+
+      <form class="custom-form">
+        <div>
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre" required>
+        </div>
+
+        <div>
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="correo@ejemplo.com" required>
+        </div>
+
+        <div class="full">
+          <label>Dirección</label>
+          <input type="text" placeholder="Calle, número, colonia" required>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Ciudad</label>
+            <input type="text" required>
+          </div>
+          <div>
+            <label>Código postal</label>
+            <input type="text" required>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Método de pago</h3>
+
+        <div class="pago-metodos">
+          <label><input type="radio" name="pago" checked> Tarjeta</label>
+          <label><input type="radio" name="pago"> PayPal</label>
+          <label><input type="radio" name="pago"> Transferencia</label>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Número de tarjeta</label>
+            <input type="text" maxlength="16" placeholder="0000 0000 0000 0000">
+          </div>
+          <div>
+            <label>CVV</label>
+            <input type="text" maxlength="3" placeholder="123">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Mes</label>
+            <input type="text" placeholder="MM">
+          </div>
+          <div>
+            <label>Año</label>
+            <input type="text" placeholder="AA">
+          </div>
+        </div>
+
+        <button class="btn-pagar">Confirmar pago</button>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>Meraki Wear</h4>
+      <p class="muted">Playeras estampadas • Hechas con amor</p>
+    </div>
+    <div>
+   
+    </div>
+    <div>
+      <h5>Contacto</h5>
+      <p class="muted">hola@merakiwear.com</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    <p>© <span id="year"></span> Meraki Wear — Diseño & estampado con pasión.</p>
+  </div>
+</footer>
+
+<script>
+function cargarResumen() {
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  const contenedor = document.getElementById("resumen-pedido");
+  const totalTexto = document.getElementById("total-resumen");
+
+  contenedor.innerHTML = "";
+  let total = 0;
+
+  carrito.forEach(item => {
+
+    // Convertir SIEMPRE a número
+    const precio = Number(item.precio);
+    const cantidad = Number(item.cantidad);
+    const subtotal = precio * cantidad;
+
+    contenedor.innerHTML += `
+      <div style="display:flex;gap:12px;margin-bottom:14px;align-items:center">
+        <img src="${item.imagen}" style="width:70px;height:70px;object-fit:cover;border-radius:8px">
+
+        <div>
+          <p><strong>${item.nombre}</strong></p>
+          <p>Talla: ${item.talla}</p>
+          <p>Cantidad: ${cantidad}</p>
+          <p>$${precio} c/u</p>
+        </div>
+
+        <div style="margin-left:auto;font-weight:600;color:#8a6950">
+          $${subtotal}
+        </div>
+      </div>
+    `;
+
+    total += subtotal;
+  });
+
+  totalTexto.textContent = "Total: $" + total;
+}
+
+cargarResumen();
+</script>
+ <script src="JavaScript/script.js"></script>
+  <script src="JavaScript/carrito.js"></script>
+  <script src="JavaScript/pago.js"></script>
+
+</body>
+</html>
